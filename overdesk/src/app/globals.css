@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --od-page: #FAF7F0;
+  --od-surface: #FFFFFF;
+  --od-surface-alt: #F3EFE4;
+  --od-ink: #17382B;
+  --od-text: #26332C;
+  --od-muted: #5E6B63;
+  --od-border: #DDD8CA;
+  --od-lime: #C8E37E;
+  --od-olive: #5B6E19;
+  --od-critical: #B3262F;
+  --od-critical-bg: #FDF2F2;
+  --od-warning: #9A6400;
+  --od-warning-bg: #FEF8EA;
+  --od-ok: #2E7D5B;
+  --od-ok-bg: #EFF8F3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --od-page: #0B110F;
+    --od-surface: #121C18;
+    --od-surface-alt: #182520;
+    --od-ink: #EEF4F0;
+    --od-text: #D7E2DC;
+    --od-muted: #98AAA0;
+    --od-border: #25362F;
+    --od-lime: #C8E37E;
+    --od-olive: #839F14;
+    --od-critical: #F28B92;
+    --od-critical-bg: #321619;
+    --od-warning: #F2BE5C;
+    --od-warning-bg: #2E230E;
+    --od-ok: #66CA9D;
+    --od-ok-bg: #132C21;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--od-page);
+    color: var(--od-text);
+    font-family: 'Inter Variable', system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  }
+
+  .font-serif-accent, .font-heading {
+    font-family: 'Fraunces Variable', Georgia, serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle animated background texture & mesh for dark SaaS hero */
+.hero-mesh-bg {
+  background-color: #090D0C;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 20%, rgba(91, 110, 25, 0.34), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 85% 30%, rgba(23, 56, 43, 0.65), transparent 72%),
+    radial-gradient(ellipse 50% 45% at 60% 85%, rgba(200, 227, 126, 0.10), transparent 70%),
+    linear-gradient(180deg, #090D0C 0%, #101F19 55%, #17382B 100%);
+}
+
+.hero-grid-texture {
+  background-image:
+    linear-gradient(to right, rgba(200, 227, 126, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 227, 126, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 40%, transparent 100%);
+  animation: textureDrift 28s linear infinite;
+}
+
+@keyframes textureDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+/* Glassmorphism & 3D SaaS surface elevation */
+.glass-panel {
+  background: rgba(16, 29, 24, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-chip {
+  background: rgba(14, 24, 20, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(200, 227, 126, 0.28);
+  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.6);
+}
+
+.saas-card-3d {
+  box-shadow:
+    0 12px 30px -14px rgba(17, 32, 25, 0.14),
+    0 2px 6px -1px rgba(17, 32, 25, 0.06);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.saas-card-3d:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 22px 44px -16px rgba(17, 32, 25, 0.22),
+    0 6px 14px -4px rgba(17, 32, 25, 0.10);
+}
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes guidePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(215, 38, 61, 0.55), 0 0 18px rgba(215, 38, 61, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(215, 38, 61, 0), 0 0 26px rgba(215, 38, 61, 0.8);
+  }
+}
+
+.mascot-float {
+  animation: mascotFloat 4s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.guide-pulse {
+  box-shadow: 0 0 18px rgba(215, 38, 61, 0.6);
+  animation: guidePulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .hero-grid-texture,
+  .mascot-float,
+  .float-slow,
+  .guide-pulse {
+    animation: none !important;
+  }
+
+  .guide-pulse {
+    box-shadow: 0 0 18px rgba(215, 38, 61, 0.72);
+  }
+
+  .saas-card-3d:hover {
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
